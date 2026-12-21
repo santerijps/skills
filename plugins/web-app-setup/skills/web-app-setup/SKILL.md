@@ -83,6 +83,8 @@ Present the spec summary and the designs and ask the user explicitly to approve.
   needed library requires React.
 - **Styling**: vanilla CSS (custom properties, no frameworks or preprocessors).
 - **Hosting**: frontend on GitHub Pages; backend (only if needed) on Render.
+- **Web servers**: `Bun.serve`, shipped as an ahead-of-time (AOT) compiled executable with
+  `bun compile` for better performance. AOT is experimental in Bun; mention that when confirming.
 - **CI**: GitHub Actions builds, checks and deploys.
 
 ## Technical guidelines
