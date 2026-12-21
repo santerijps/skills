@@ -1,0 +1,13 @@
+{
+	"name": "santerijps-skills",
+	"owner": {
+		"name": "santerijps"
+	},
+	"plugins": [
+		{
+			"name": "web-app-setup",
+			"source": "./plugins/web-app-setup",
+			"description": "Bootstrap a Claude-assisted web app: challenge the idea, plan, design every view, then implement on a Bun + Preact stack."
+		}
+	]
+}

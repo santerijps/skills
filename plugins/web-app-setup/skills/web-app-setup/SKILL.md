@@ -1,0 +1,112 @@
+---
+name: web-app-setup
+description: Bootstrap a new Claude-assisted web app project from the user's idea. Use when the user wants to start, set up, scaffold or kick off a new web app, site, PWA or browser tool, or describes an app idea they want built from scratch. Runs discovery (clarifying and challenging the idea), plans the most efficient path, produces design artifacts for every view, gets approval, then implements on a default Bun + TypeScript + Preact stack.
+---
+
+# Web App Project Setup
+
+Turn a rough app idea into an approved spec, designs and a working first version.
+Work through the phases in order. Do not write app code before Phase 4 is approved.
+
+If the user gave no description of the project, ask for one before anything else.
+
+## Phase 1: Discovery — find the real problem
+
+The goal is to understand what the user is actually trying to solve, which is often
+not what they first describe.
+
+1. Restate the idea in one or two sentences, in your own words, so the user can correct it.
+2. Ask clarifying questions. Batch them (at most ~5 per round, most important first) and
+   offer likely answers where you can. Cover:
+    - **Who** uses it, and in what situation (device, frequency, online/offline)?
+    - **What problem** does it solve; what do they do today instead, and why is that not enough?
+    - **What does success look like?** The one outcome that makes v1 worth it.
+    - **Data**: what is stored, whose is it, must it sync across devices or users?
+    - **Constraints**: deadline, budget, hosting, accounts/auth, privacy, languages.
+3. Challenge the idea. Be direct and specific, not contrarian for its own sake:
+    - Point out weaknesses, risks, hidden complexity and unstated assumptions.
+    - Ask whether an existing tool, a spreadsheet, or a much smaller app would do.
+    - Flag features that pull in a backend, auth or a database and ask if they are truly needed.
+    - Name the riskiest assumption and how to test it cheaply.
+4. Repeat until you can state the problem, the users and the v1 scope without guessing.
+
+## Phase 2: Plan — reverse engineer the path
+
+Work backwards from the success outcome. Write a short plan covering:
+
+- **Problem statement** and **v1 scope** (in) and **non-goals** (explicitly out).
+- **Key decisions** with the chosen option and one line of why (e.g. client-only vs. backend,
+  storage, routing, auth).
+- **Tools and stack** — propose the default stack below and **ask the user to confirm or change it**.
+- **Milestones**, each a small shippable slice with a clear "done" check. The first milestone
+  should put something real in the user's hands as early as possible.
+- **The most efficient route**: what to build first, what to fake or defer, what to skip.
+
+Save the agreed spec as `docs/spec.md` in the project once the user confirms it.
+
+## Phase 3: Design artifacts
+
+Once the spec is clear, produce a design for **every relevant view** in the app (including
+empty, loading, error and first-run states where they matter):
+
+- One self-contained HTML file per view (or one page with all views), using vanilla CSS and
+  realistic sample content. Show mobile, tablet and desktop layouts (e.g. side-by-side frames
+  or a width toggle).
+- Include the SVG favicon and the colour palette / type scale you intend to use.
+- Check contrast and focus styles against WCAG 2.2 AA in the design, not later.
+- Save them under `docs/design/`. If an artifact/publishing tool is available in the session,
+  you may also publish them there for easy viewing.
+
+## Phase 4: Approval gate
+
+Present the spec summary and the designs and ask the user explicitly to approve.
+
+- **Approved** → go to Phase 5.
+- **Not approved** → find out what is wrong and go back to the earliest phase it affects
+  (discovery, plan or design). Iterate until approved.
+
+## Phase 5: Implement
+
+1. Scaffold the project with the confirmed stack. Read
+   [references/tech-stack.md](references/tech-stack.md) for setup commands and
+   [references/style-guide.md](references/style-guide.md) for formatter, linter and TypeScript
+   rules. Config templates are in [assets/](assets/).
+2. Build milestone by milestone. After each one run `bun fmt`, `bun lint`, `bun check` and
+   `bun test`, fix everything, and show the user what works.
+3. Keep it YAGNI and KISS: build only what the approved spec asks for; no speculative
+   abstractions, options or dependencies.
+
+## Default tech stack (always confirm with the user)
+
+- **Runtime**: Bun (latest; v1.5.0 as of 2026-12-21), TypeScript everywhere, frontend and backend.
+- **UI**: Preact. Use `preact/compat` aliased as `react`/`react-dom` only as a fallback when a
+  needed library requires React.
+- **Styling**: vanilla CSS (custom properties, no frameworks or preprocessors).
+- **Hosting**: frontend on GitHub Pages; backend (only if needed) on Render.
+- **CI**: GitHub Actions builds, checks and deploys.
+
+## Technical guidelines
+
+- **Client first**: prefer client-only solutions. Add a web server or database only when a
+  requirement truly needs one (shared data between users, secrets, server-side integrations),
+  and say why in the plan.
+    - Client storage: `localStorage` for small settings/state, IndexedDB for larger or
+      structured data.
+    - Prefix every `localStorage` key with the app name and a colon, e.g. `my-app:theme`.
+- **Accessibility**: WCAG 2.2 Level A and AA. Semantic HTML, labelled controls, visible focus,
+  keyboard operable, 4.5:1 text contrast, 24×24 px minimum targets, respect
+  `prefers-reduced-motion`.
+- **Responsive**: first-class mobile, tablet and desktop layouts; mobile-first CSS.
+- **Performance**: meet Core Web Vitals "good" thresholds (LCP ≤ 2.5 s, INP ≤ 200 ms,
+  CLS ≤ 0.1). Keep bundles small, reserve space for media, avoid layout shifts.
+- **Favicon**: always create `favicon.svg` and link it with
+  `<link rel="icon" href="favicon.svg" type="image/svg+xml">`.
+
+## Code style (summary — details in references/style-guide.md)
+
+- Tabs for indentation (width 4), semicolons, double quotes, no trailing whitespace,
+  final newline in every file.
+- `interface` for object shapes and public contracts; `type` for unions, intersections and aliases.
+- No `enum`: use string literal unions (`type Role = "admin" | "user";`) or `as const` objects
+  when runtime iteration or lookup is needed.
+- YAGNI and KISS.
