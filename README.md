@@ -1,1 +1,24 @@
 # skills
+
+Claude Code plugins.
+
+## Install
+
+```
+/plugin marketplace add santerijps/skills
+/plugin install web-app-setup --marketplace santerijps/skills
+```
+
+## Plugins
+
+### web-app-setup
+
+Bootstraps a Claude-assisted web app from a project description:
+
+1. **Discovery**: clarifies requirements, challenges the idea, finds the real problem.
+2. **Plan**: works backwards to decisions, milestones and the most efficient route; confirms the stack.
+3. **Design**: an HTML design artifact for every view (mobile, tablet, desktop).
+4. **Approval**: iterates until you approve.
+5. **Implement**: Bun + TypeScript + Preact + vanilla CSS, GitHub Pages (frontend), Render (backend if needed), GitHub Actions CI.
+
+Trigger it by describing a new app you want to build, or with `/web-app-setup:web-app-setup`.
