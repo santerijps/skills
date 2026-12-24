@@ -14,7 +14,7 @@ command, use the fallback in step 4.
 .
 ├── .editorconfig
 ├── .github/workflows/pages.yml
-├── .gitignore            # node_modules, dist, dist-server
+├── .gitignore            # node_modules, dist, dist-server, .preview
 ├── CLAUDE.md             # tells Claude to go through VERIFY.md after every change
 ├── VERIFY.md             # checks, user flows and UI review
 ├── bunfig.toml

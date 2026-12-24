@@ -21,6 +21,6 @@ Bootstraps a Claude-assisted web app from a project description:
 4. **Approval**: iterates until you approve.
 5. **Implement**: Bun + TypeScript + Preact + vanilla CSS, GitHub Pages (frontend), Render (backend if needed), GitHub Actions CI.
    Every project gets a `VERIFY.md`, followed after each change: run the checks, test all user
-   flows in a browser and look for UI quirks.
+   flows in a browser, look for UI quirks and repeat on the production build.
 
 Trigger it by describing a new app you want to build, or with `/web-app-setup:web-app-setup`.
