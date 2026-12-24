@@ -15,6 +15,8 @@ command, use the fallback in step 4.
 ├── .editorconfig
 ├── .github/workflows/pages.yml
 ├── .gitignore            # node_modules, dist, dist-server
+├── CLAUDE.md             # tells Claude to go through VERIFY.md after every change
+├── VERIFY.md             # checks, user flows and UI review
 ├── bunfig.toml
 ├── package.json
 ├── tsconfig.json
@@ -42,7 +44,8 @@ bun add -d @types/bun
 ```
 
 Copy from this skill's `assets/`: `.editorconfig`, `bunfig.toml`, `tsconfig.json`,
-`favicon.svg` (then make it fit the app) and `.github/workflows/pages.yml`.
+`favicon.svg` (then make it fit the app), `.github/workflows/pages.yml` and `VERIFY.md` (then
+fill in the app's user flows).
 
 `package.json` scripts:
 

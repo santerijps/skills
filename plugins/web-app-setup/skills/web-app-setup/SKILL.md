@@ -71,9 +71,22 @@ Present the spec summary and the designs and ask the user explicitly to approve.
    [references/tech-stack.md](references/tech-stack.md) for setup commands and
    [references/style-guide.md](references/style-guide.md) for formatter, linter and TypeScript
    rules. Config templates are in [assets/](assets/).
-2. Build milestone by milestone. After each one run `bun fmt`, `bun lint`, `bun check` and
-   `bun test`, fix everything, and show the user what works.
-3. Keep it YAGNI and KISS: build only what the approved spec asks for; no speculative
+2. **Always create `VERIFY.md`** in the project root from [assets/VERIFY.md](assets/VERIFY.md).
+   Replace the example with every user flow in the approved spec, each with steps and expected
+   results, and adjust the commands if the stack differs. Then add this to the project's
+   `CLAUDE.md` (create it if missing) so later sessions follow it too:
+
+   ```markdown
+   After every change, go through VERIFY.md before calling the work done. Update it when user
+   flows change.
+   ```
+
+3. Build milestone by milestone. After each one, and after every later change, go through
+   `VERIFY.md`: run the automated checks, open the app in a browser, test all user flows built
+   so far, and look for UI quirks such as unaligned content and overflowing text. Fix
+   everything, then show the user what works and say what you verified. If you have no way to
+   open a browser, tell the user and ask them to go through those steps; never claim them as done.
+4. Keep it YAGNI and KISS: build only what the approved spec asks for; no speculative
    abstractions, options or dependencies.
 
 ## Default tech stack (always confirm with the user)

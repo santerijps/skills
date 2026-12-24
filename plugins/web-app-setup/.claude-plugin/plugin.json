@@ -1,6 +1,6 @@
 {
 	"name": "web-app-setup",
-	"version": "0.2.0",
+	"version": "0.3.0",
 	"description": "Bootstrap a Claude-assisted web app: challenge the idea, plan, design every view, then implement on a Bun + Preact stack.",
 	"author": {
 		"name": "santerijps"
