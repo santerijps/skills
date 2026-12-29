@@ -46,20 +46,26 @@ Save the agreed spec as `docs/spec.md` in the project once the user confirms it.
 
 ## Phase 3: Design artifacts
 
+Read [references/design-guide.md](references/design-guide.md) first and follow it. Before drawing
+a view, write its one-sentence job and its primary action in `docs/spec.md`.
+
 Once the spec is clear, produce a design for **every relevant view** in the app (including
 empty, loading, error and first-run states where they matter):
 
 - One self-contained HTML file per view (or one page with all views), using vanilla CSS and
   realistic sample content. Show mobile, tablet and desktop layouts (e.g. side-by-side frames
   or a width toggle).
-- Include the SVG favicon and the colour palette / type scale you intend to use.
+- Style them with the tokens from [assets/tokens.css](assets/tokens.css) (inlined), with the accent
+  colour adapted to the app. Include the SVG favicon.
+- Do the design guide's removal pass on every view before showing it to the user.
 - Check contrast and focus styles against WCAG 2.2 AA in the design, not later.
 - Save them under `docs/design/`. If an artifact/publishing tool is available in the session,
   you may also publish them there for easy viewing.
 
 ## Phase 4: Approval gate
 
-Present the spec summary and the designs and ask the user explicitly to approve.
+Present the spec summary and the designs, with each view's job and primary action, and ask the
+user explicitly to approve.
 
 - **Approved** → go to Phase 5.
 - **Not approved** → find out what is wrong and go back to the earliest phase it affects
@@ -78,13 +84,16 @@ Present the spec summary and the designs and ask the user explicitly to approve.
    it if missing) so later sessions follow it too:
 
    ```markdown
+   Before adding or changing UI, read docs/design-guide.md. Style with the tokens in src/tokens.css.
    After every change, go through VERIFY.md before calling the work done. Update it when user
    flows change.
    ```
 
+   Copy [references/design-guide.md](references/design-guide.md) to `docs/design-guide.md` and the
+   approved designs' tokens to `src/tokens.css`, so those sessions have them.
 3. Build milestone by milestone. After each one, and after every later change, go through
    `VERIFY.md`: run the automated checks, open the app in a browser, test all user flows built
-   so far, look for UI quirks such as unaligned content and overflowing text, and repeat the
+   so far, look for UI quirks such as unaligned content and overflowing text, remove clutter, and repeat the
    functional and visual checks on the production build. Fix everything, then show
    the user what works and say what you verified. If you have no way to open a browser, tell the
    user and ask them to go through those steps; never claim them as done.
@@ -110,6 +119,8 @@ Present the spec summary and the designs and ask the user explicitly to approve.
     - Client storage: `localStorage` for small settings/state, IndexedDB for larger or
       structured data.
     - Prefix every `localStorage` key with the app name and a colon, e.g. `my-app:theme`.
+- **Design**: one job and at most one primary action per view; leave out whatever the spec does not
+  need. Details in references/design-guide.md.
 - **Accessibility**: WCAG 2.2 Level A and AA. Semantic HTML, labelled controls, visible focus,
   keyboard operable, 4.5:1 text contrast, 24×24 px minimum targets, respect
   `prefers-reduced-motion`.
