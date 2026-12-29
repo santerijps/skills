@@ -102,7 +102,9 @@ Switch to real React only if compat breaks that library, and tell the user why.
 - **Frontend → GitHub Pages.** `pages.yml` runs fmt/lint/check/test/build on every push and
   PR and deploys `dist/` from `main`. The user must set *Settings → Pages → Source* to
   *GitHub Actions* once.
-- For client-side routing on Pages, prefer hash routes (`#/settings`) — Pages has no SPA
+- If the app should be found through search or AI assistants, follow [seo.md](seo.md) for its public
+  pages: one pre-rendered HTML file per page, not hash routes or the `404.html` copy below.
+- For other client-side routing on Pages, prefer hash routes (`#/settings`) — Pages has no SPA
   rewrite. (Alternative: copy `index.html` to `404.html` at build time.)
 - **Backend → Render** (only when needed): see section 8. Configure CORS for the Pages
   origin only. Keep secrets in Render environment variables, never in the frontend bundle.
