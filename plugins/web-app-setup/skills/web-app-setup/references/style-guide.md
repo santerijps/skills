@@ -38,9 +38,11 @@ interface User {
 ## CSS
 
 - Vanilla CSS. One global `styles.css` plus a few per-feature files if it grows.
-- Design tokens as custom properties on `:root` (colours, spacing, type scale, radii).
+- Design tokens as custom properties on `:root` (colours, spacing, type scale, radii) in
+  `tokens.css`, based on `assets/tokens.css`. Use them instead of raw values.
 - Mobile-first: base styles for small screens, `min-width` media queries upward.
-- Support `prefers-color-scheme` and `prefers-reduced-motion`.
+- Support `prefers-color-scheme` (the colour tokens do, through `light-dark()`) and
+  `prefers-reduced-motion`.
 - Use logical properties (`margin-inline`, `padding-block`) and `rem` for type.
 
 ## General

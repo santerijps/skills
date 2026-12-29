@@ -1,0 +1,52 @@
+/*
+ * Design tokens. Use these instead of raw values; add one only when a view really needs it.
+ * Change --color-accent and --color-on-accent to suit the app, then re-check contrast.
+ */
+:root {
+	color-scheme: light dark;
+
+	/* Spacing: small steps inside a group, large steps between groups. */
+	--space-1: 0.25rem;
+	--space-2: 0.5rem;
+	--space-3: 0.75rem;
+	--space-4: 1rem;
+	--space-5: 1.5rem;
+	--space-6: 2rem;
+	--space-7: 3rem;
+	--space-8: 4rem;
+
+	/* Type: four sizes, two weights. */
+	--font-body: system-ui, sans-serif;
+	--text-small: 0.875rem;
+	--text-body: 1rem;
+	--text-heading: 1.25rem;
+	--text-title: 1.75rem;
+	--weight-normal: 400;
+	--weight-strong: 600;
+	--line-body: 1.5;
+	--line-heading: 1.25;
+
+	/* Neutrals. */
+	--color-bg: light-dark(#ffffff, #18181b);
+	--color-surface: light-dark(#f4f4f5, #27272a);
+	--color-text: light-dark(#18181b, #f4f4f5);
+	--color-text-muted: light-dark(#52525b, #a1a1aa);
+	--color-divider: light-dark(#e4e4e7, #3f3f46); /* decorative lines only */
+	--color-control-border: light-dark(#71717a, #8b8b94); /* inputs and buttons, 3:1 */
+
+	/* One accent: interactive, selected and focused things only. */
+	--color-accent: light-dark(#1d4ed8, #60a5fa);
+	--color-on-accent: light-dark(#ffffff, #18181b);
+
+	/* Status only, always together with text or an icon. */
+	--color-danger: light-dark(#b91c1c, #f87171);
+	--color-warning: light-dark(#92400e, #fbbf24);
+	--color-success: light-dark(#166534, #4ade80);
+
+	/* Shape and size. */
+	--radius: 0.5rem;
+	--shadow-overlay: 0 0.5rem 1.5rem rgb(0 0 0 / 0.2); /* menus, dialogs, toasts */
+	--control-height: 2.75rem; /* 44px: comfortable to tap */
+	--width-text: 65ch;
+	--width-page: 64rem;
+}

@@ -22,11 +22,13 @@ command, use the fallback in step 4.
 ├── tsconfig.json
 ├── docs/
 │   ├── spec.md
+│   ├── design-guide.md   # copied from this skill
 │   └── design/
 ├── src/
 │   ├── index.html        # entry point, links favicon.svg, styles.css, main.tsx
 │   ├── favicon.svg
-│   ├── styles.css
+│   ├── tokens.css        # design tokens
+│   ├── styles.css        # starts with @import "./tokens.css";
 │   ├── main.tsx
 │   └── ...
 └── test/
@@ -44,8 +46,8 @@ bun add -d @types/bun
 ```
 
 Copy from this skill's `assets/`: `.editorconfig`, `bunfig.toml`, `tsconfig.json`,
-`favicon.svg` (then make it fit the app), `.github/workflows/pages.yml` and `VERIFY.md` (then
-fill in the app's user flows).
+`favicon.svg` (then make it fit the app), `tokens.css` (with the approved designs' values),
+`.github/workflows/pages.yml` and `VERIFY.md` (then fill in the app's user flows). Copy `references/design-guide.md` to `docs/`.
 
 `package.json` scripts:
 

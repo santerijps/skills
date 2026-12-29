@@ -57,7 +57,17 @@ replace looking.
 );
 ```
 
-## 5. Check the production build
+## 5. Check for clutter
+
+Look at the same screenshots again, as someone who has never seen the app:
+
+- **Purpose**: it is clear within five seconds what the view is for and what to do next.
+- **One primary action**: at most one button per view has the primary style.
+- **Nothing extra**: every element serves the view's job in `docs/spec.md`. Remove any that can go
+  without hurting that job, accessibility or feedback.
+- **Consistent**: colours, spacing, type sizes and radii come from `src/tokens.css`.
+
+## 6. Check the production build
 
 Users get the minified build under a subpath on GitHub Pages, not the dev server. Build it and
 serve it the same way (replace `my-app` with the repository name):
@@ -75,7 +85,7 @@ Open `http://localhost:4173/my-app/` (keep the trailing slash) and check:
 - **Visuals**: go through the views in section 4 again. Styles, fonts, images, icons and the
   favicon load, and nothing looks different from the dev server.
 
-## 6. Fix and report
+## 7. Fix and report
 
 Fix what you find, then repeat the steps the fix could affect. Report which flows and widths
 you tested and what you fixed. If something could not be tested (for example, no browser was
