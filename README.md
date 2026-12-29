@@ -15,7 +15,8 @@ Claude Code plugins.
 
 Bootstraps a Claude-assisted web app from a project description:
 
-1. **Discovery**: clarifies requirements, challenges the idea, finds the real problem.
+1. **Discovery**: clarifies requirements, challenges the idea, finds the real problem,
+   and asks whether the app should be found through search engines or AI assistants.
 2. **Plan**: works backwards to decisions, milestones and the most efficient route; confirms the stack.
 3. **Design**: an HTML design artifact for every view (mobile, tablet, desktop), following a
    design guide that favours few elements, one primary action per view and shared design tokens.

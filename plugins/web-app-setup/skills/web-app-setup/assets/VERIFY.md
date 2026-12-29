@@ -84,6 +84,17 @@ Open `http://localhost:4173/my-app/` (keep the trailing slash) and check:
   the dev server, with no console errors or missing files (404s).
 - **Visuals**: go through the views in section 4 again. Styles, fonts, images, icons and the
   favicon load, and nothing looks different from the dev server.
+- **Metadata**: every page has its own title and description, and the share image URL works once
+  deployed.
+
+<!-- Keep the next part only if the app should be found through search or AI assistants. -->
+
+**Search visibility**, for every public page:
+
+- `curl -s http://localhost:4173/my-app/` (and each other page) shows the page's real text and
+  links in the HTML, not an empty root element.
+- The canonical URL is right, there is no accidental `noindex`, and the page is in `sitemap.xml`.
+- An unknown URL returns status 404 once deployed.
 
 ## 7. Fix and report
 

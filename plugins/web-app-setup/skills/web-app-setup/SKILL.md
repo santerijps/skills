@@ -22,6 +22,8 @@ not what they first describe.
     - **What problem** does it solve; what do they do today instead, and why is that not enough?
     - **What does success look like?** The one outcome that makes v1 worth it.
     - **Data**: what is stored, whose is it, must it sync across devices or users?
+    - **Findability**: should strangers find it through search engines or AI assistants, or is it
+      private or shared by link? If found: which pages, for which questions?
     - **Constraints**: deadline, budget, hosting, accounts/auth, privacy, languages.
 3. Challenge the idea. Be direct and specific, not contrarian for its own sake:
     - Point out weaknesses, risks, hidden complexity and unstated assumptions.
@@ -36,7 +38,8 @@ Work backwards from the success outcome. Write a short plan covering:
 
 - **Problem statement** and **v1 scope** (in) and **non-goals** (explicitly out).
 - **Key decisions** with the chosen option and one line of why (e.g. client-only vs. backend,
-  storage, routing, auth).
+  storage, routing, auth, search visibility). If the app should be found through search or AI
+  assistants, read [references/seo.md](references/seo.md) now: it changes routing and the build.
 - **Tools and stack** — propose the default stack below and **ask the user to confirm or change it**.
 - **Milestones**, each a small shippable slice with a clear "done" check. The first milestone
   should put something real in the user's hands as early as possible.
@@ -127,6 +130,9 @@ user explicitly to approve.
 - **Responsive**: first-class mobile, tablet and desktop layouts; mobile-first CSS.
 - **Performance**: meet Core Web Vitals "good" thresholds (LCP ≤ 2.5 s, INP ≤ 200 ms,
   CLS ≤ 0.1). Keep bundles small, reserve space for media, avoid layout shifts.
+- **SEO/GEO**: every app gets a title, description, `lang` and share metadata. If it should be found
+  through search or AI assistants, public pages also need real URLs and content in the HTML. Details
+  in references/seo.md.
 - **Favicon**: always create `favicon.svg` and link it with
   `<link rel="icon" href="favicon.svg" type="image/svg+xml">`.
 
